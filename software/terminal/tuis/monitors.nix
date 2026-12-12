@@ -7,6 +7,7 @@
 {
   environment.systemPackages = with pkgs; [
     btop # processes, memory, disks, network
+    jolt-tui # battery and live power draw
     kmon # kernel modules
     wavemon # wireless link quality
   ];
