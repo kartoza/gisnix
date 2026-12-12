@@ -1,7 +1,9 @@
 { pkgs, ... }:
 {
   # Boot splash stuff
-  boot.initrd.systemd.enable = true;
+  # (boot.initrd.systemd.enable used to be set here — scripted initrd was
+  # removed upstream, systemd initrd is now the only option, so the setting
+  # no longer has any effect.)
 
   # Console loglevel — 3 suppresses KERN_ERR too, so benign runtime
   # noise like Framework's `ucsi_acpi USBC000:00: GET_CABLE_PROPERTY

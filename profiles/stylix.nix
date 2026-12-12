@@ -112,6 +112,12 @@
       # the boot-hardware recording).
       console.enable = false;
 
+      # Keep the Kartoza kmscon palette (software/services/system/console/
+      # tty-fonts-kmscon.nix). Stylix's own kmscon target writes the same
+      # services.kmscon.config keys, so leaving it enabled would fight our
+      # custom palette the same way the console target would.
+      kmscon.enable = false;
+
       # GTK theming - let Stylix handle this
       gtk.enable = true;
     };
