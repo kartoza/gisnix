@@ -20,7 +20,7 @@
   fetchurl,
   dpkg,
   autoPatchelfHook,
-  xkbcommon,
+  libxkbcommon,
   xorg,
   libGL,
   vulkan-loader,
@@ -42,11 +42,11 @@ stdenv.mkDerivation rec {
   ];
 
   # The CLI/agent binaries link only libc/libm/libgcc_s; the GUI binaries
-  # (openlogi-desktop, openlogi-overlay) also need xkbcommon/xcb for
+  # (openlogi-desktop, openlogi-overlay) also need libxkbcommon/xcb for
   # keyboard handling in their windows.
   buildInputs = [
     stdenv.cc.cc.lib
-    xkbcommon
+    libxkbcommon
     xorg.libxcb
   ];
 
