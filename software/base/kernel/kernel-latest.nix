@@ -1,4 +1,4 @@
-# Latest kernel: 7.2, with the OpenZFS that supports it, both from
+# Latest kernel: 7.3, with the OpenZFS that supports it, both from
 # nixpkgs-master.
 #
 # WHY BOTH HALVES COME FROM ONE SET
@@ -11,10 +11,14 @@
 #
 # WHY MASTER AT ALL
 #
-# OpenZFS 2.4.4 is the first release supporting the 7.x series, and only
-# master has it. The pinned nixpkgs, nixpkgs-unstable and nixos-unstable all
-# ship 2.4.3, whose ceiling is kernel 7.0 (kernelMaxSupportedMajorMinor =
-# "7.0", compared with versionAtLeast, so 7.0 passes and 7.1 does not).
+# OpenZFS 2.4.x is the release series supporting the 7.x kernel series, and
+# only master stays current enough. The pinned nixpkgs, nixpkgs-unstable and
+# nixos-unstable all ship 2.4.3, whose ceiling is kernel 7.0
+# (kernelMaxSupportedMajorMinor = "7.0", compared with versionAtLeast, so 7.0
+# passes and 7.1 does not). Bumped 7.2 -> 7.3 on 2026-12-12: nixpkgs master
+# removed linux_7_2 as EOL upstream, and master's zfs_2_4 had by then moved
+# to 2.4.5, whose kernelMaxSupportedMajorMinor covers 7.3 — so this follows
+# master's own linux_latest rather than falling back to an older kernel.
 #
 # WHAT IT COSTS
 #
@@ -37,7 +41,7 @@ let
     inherit (pkgs.stdenv.hostPlatform) system;
     config.allowUnfree = false;
   };
-  wanted = masterPkgs.linuxPackages_7_2;
+  wanted = masterPkgs.linuxPackages_7_3;
 in
 {
   # mkOverride 500 — stronger than mkDefault (1000), weaker than a plain
@@ -45,7 +49,7 @@ in
   # win over profiles/kernel.nix's mkDefault 7.2 baseline (two mkDefaults would
   # collide, "defined multiple times"). A host that still needs to refine it —
   # an out-of-tree module needing a patch for this kernel, openrazer against
-  # 7.2, say — uses a plain definition in its own hardware.nix, which beats
+  # 7.3, say — uses a plain definition in its own hardware.nix, which beats
   # this. (zfs.package has no competing default, so plain mkDefault is fine.)
   boot.kernelPackages = lib.mkOverride 500 wanted;
   boot.zfs.package = lib.mkDefault masterPkgs.zfs_2_4;
@@ -54,7 +58,7 @@ in
   #
   # A host that pins boot.kernelPackages in its own hardware.nix beats
   # mkDefault and keeps its kernel — but nothing overrides the zfs.package
-  # line, so the userspace moves to 2.4.4 while the module stays on whatever
+  # line, so the userspace moves to 2.4.5 while the module stays on whatever
   # the pinned kernel set ships. The two halves come apart, which is the one
   # thing this bundle exists to prevent. NixOS then fails with
   #
@@ -62,10 +66,10 @@ in
   #
   # which says nothing about the host's own pin being the cause. A host whose
   # hardware.nix pins linuxPackages_6_12 hits exactly that: `kernel = "latest"`
-  # produces a 6.12 module against 2.4.4 tooling.
+  # produces a 6.12 module against 2.4.5 tooling.
   #
   # Comparing kernel VERSIONS rather than the package set is deliberate: a
-  # host may legitimately substitute the same 7.2 set with a patched module,
+  # host may legitimately substitute the same 7.3 set with a patched module,
   # and that must keep working. A refinement of this kernel is fine; a
   # different kernel is not.
   assertions = [
