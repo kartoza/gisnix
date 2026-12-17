@@ -96,7 +96,7 @@ in
     environment.systemPackages =
       lib.optionals (enabled "discourse-tui") [ pkgs.discourse-tui ]
       ++ lib.optionals (enabled "tut") [ pkgs.tut ]
-      ++ lib.optionals (enabled "perch") [ pkgs.perch ]
+      #++ lib.optionals (enabled "perch") [ pkgs.perch ]
       # signal-cli is siggy's runtime backend (JSON-RPC), not a
       # selectable app of its own — it rides along with siggy rather
       # than getting its own toggle.
