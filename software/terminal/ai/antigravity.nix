@@ -10,5 +10,5 @@
   # an Electron app it may also trip the insecure gate on some releases — the
   # all-bundles eval check (utils/check-bundle-eval.sh) will name the exact
   # version string to add to kartoza.insecurePackages if so.
-  kartoza.unfreePackages = [ "antigravity" ];
+  kartoza.unfreePackages = [ "antigravity-ide" ];
 }
