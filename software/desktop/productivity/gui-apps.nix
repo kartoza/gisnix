@@ -33,6 +33,5 @@
     paperwork
     pdfarranger # rotate, join and split PDFs; xournal++ edits them
     xournalpp
-    qt5.qttools # qtdesigner, assistant — for QGIS plugin work
   ];
 }
