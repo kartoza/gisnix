@@ -101,7 +101,7 @@ in
       # selectable app of its own — it rides along with siggy rather
       # than getting its own toggle.
       ++ lib.optionals (enabled "siggy") [
-        pkgs.siggy
+        #pkgs.siggy
         pkgs.signal-cli
       ];
   };
